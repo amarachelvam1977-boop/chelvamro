@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: chelvamro
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: CHELVAMRO_PROVIDER
+        value: auto
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: CHELVAMRO_TEMPERATURE
+        value: "0.7"
+    # Note: Persistent disks require a paid Render plan.
+    # To keep SQLite chats and uploaded docs across deploys, switch plan to starter and uncomment:
+    # disk:
+    #   name: chelvamro-data
+    #   mountPath: /app/data
+    #   sizeGB: 1
